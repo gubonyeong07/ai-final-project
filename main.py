@@ -9,6 +9,7 @@
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
+import re
 from pathlib import Path
 
 import config
@@ -64,7 +65,12 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            숫자문자열 = 원값.strip()
+            if "," in 숫자문자열 and not re.fullmatch(
+                r"[+-]?\d{1,3}(,\d{3})+", 숫자문자열
+            ):
+                raise ValueError
+            값 = int(숫자문자열.replace(",", ""))
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
